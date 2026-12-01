@@ -985,3 +985,17 @@ button.selected .duration,
 button.selected .number {
   color: rgba(36, 19, 30, 0.72);
 }
+.see-all-tile {
+  display: block;
+  height: 236px;
+  line-height: 226px;
+  border-radius: 12px;
+  background: #322837;
+  color: var(--muted);
+  font-size: 120px;
+  font-style: normal;
+  text-align: center;
+}
+.see-all:focus .see-all-tile {
+  color: #fff;
+}

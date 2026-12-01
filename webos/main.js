@@ -877,6 +877,16 @@ import { createSearch, filterHits, groupVariants } from "./search-model.js";
     n.appendChild(head);
     const shelf = node("div", "shelf");
     cards.forEach((c) => shelf.appendChild(c));
+    // YouTube manda solo i primi elementi di una fila (10 album di un artista):
+    // in fondo c'è una card che apre l'elenco completo, così si continua a
+    // destra invece di dover risalire al titolo.
+    if (o.onTitle) {
+      const all = button("", o.onTitle, "album yt-card see-all", o.key ? o.key + ":all" : null);
+      all.appendChild(node("i", "see-all-tile", "›"));
+      all.appendChild(node("strong", "", "Vedi tutti"));
+      all.appendChild(node("span", "", title));
+      shelf.appendChild(all);
+    }
     n.appendChild(shelf);
     return n;
   }
